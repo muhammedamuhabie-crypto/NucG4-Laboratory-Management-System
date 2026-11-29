@@ -18,7 +18,7 @@ import javax.swing.UIManager;
 import java.nio.file.Path;
 
 /**
- * Starts the NucG4 Laboratory Management System.
+ * Starts the NucG4 Laboratory Management System of the app.
  */
 public class App {
 
