@@ -18,7 +18,7 @@ import javax.swing.UIManager;
 import java.nio.file.Path;
 
 /**
- * Starts the NucG4 Nuclear Laboratory Management System.
+ * Starts the NucG4 Laboratory Management System.
  */
 public class App {
 
@@ -65,8 +65,6 @@ public class App {
 
             borrowerManager.loadData();
 
-            
-
             BorrowingRepository borrowingRepository =
                     new BorrowingRepository(
                             Path.of("data", "borrowings.dat")
@@ -90,9 +88,6 @@ public class App {
         });
     }
 
-    /**
-     * Applies the operating system's default Swing appearance when available.
-     */
     /**
      * Opens the login screen and connects authentication to the dashboard.
      *
@@ -130,6 +125,10 @@ public class App {
 
         authFrame.setVisible(true);
     }
+
+    /**
+     * Applies the operating system's default Swing appearance when available.
+     */
     private static void setApplicationLookAndFeel() {
         try {
             UIManager.setLookAndFeel(
