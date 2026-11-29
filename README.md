@@ -4,25 +4,25 @@ A Java Swing-based Laboratory Management System developed as a team project at S
 
 ## Project Overview
 
-NucG4 is designed to support laboratory operations through organized equipment, borrowing, maintenance, and staff management.
+NucG4 supports laboratory operations through organized equipment inventory, borrower management, borrowing transactions, maintenance records, and staff management.
+
+## Development Team and Responsibilities
+
+| Team Member | Responsibility | Assigned Classes |
+|---|---|---:|
+| Muhammed | Main Project, Integration, Inventory and Borrower Management | 10 |
+| Lemmessa | Equipment and Borrowing Management | 6 |
+| Yonas | Borrowing Records and Transaction Support | 3 |
+| Abdisa | Maintenance Management | 4 |
+| Adulmenan | Staff Management | 4 |
 
 ## Team Contributions
 
-The `TEAM_CONTRIBUTIONS` directory contains selected Java source files organized according to team responsibilities.
+The `TEAM_CONTRIBUTIONS` directory contains Java source files organized according to the team's agreed responsibilities.
 
-| Team Member | Responsibility |
-|---|---|
-| Muhammed | Main Project and Integration |
-| Lemmessa | Equipment Management |
-| Yonas | Borrowing Management |
-| Abdisa | Maintenance Management |
-| Adulmenan | Staff Management |
+Each member is responsible for reviewing, understanding, testing, and improving their assigned classes.
 
-Each member is responsible for reviewing, testing, and improving their assigned classes.
-
-## Documentation
-
-See `docs/TEAM_TASK_DISTRIBUTION.md` for the detailed task allocation.
+See `docs/TEAM_TASK_DISTRIBUTION.md` for the detailed class allocation.
 
 ## Technology
 
@@ -31,6 +31,18 @@ See `docs/TEAM_TASK_DISTRIBUTION.md` for the detailed task allocation.
 - Object-Oriented Programming
 - Git and GitHub
 
+## Contribution Guidelines
+
+1. Members should work on their assigned responsibilities.
+2. Changes should preserve compatibility with the main application.
+3. Members should use meaningful commit messages describing their actual work.
+4. Shared classes must be coordinated before modifications.
+5. Each member should commit their own reviewed work using their own GitHub account.
+
+## Shared Class Coordination
+
+`Equipment.java` and `EquipmentCondition.java` are shared between Lemmessa and Abdisa because both equipment management and maintenance depend on them.
+
 ## Repository Purpose
 
-This repository provides an organized record of selected project source files and subsequent team development contributions. It does not contain the complete working application.
+This repository organizes selected Java source files by team responsibility and records subsequent individual contributions. It is not a replacement for the complete working application.
