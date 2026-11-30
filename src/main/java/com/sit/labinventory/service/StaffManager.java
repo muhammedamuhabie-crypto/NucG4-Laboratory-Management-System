@@ -11,7 +11,7 @@ import java.util.Locale;
 import java.util.UUID;
 
 /**
- * Manages staff registration, authentication, and account permissions.
+ * Manages staff registration, authentication, and account permissions of the system.
  */
 public class StaffManager {
 
