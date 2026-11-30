@@ -5,7 +5,7 @@ import java.time.LocalDate;
 import java.util.Objects;
 
 /**
- * Represents common information shared by laboratory equipment.
+ * Represents common information shared by laboratory equipment to handle repitition.
  */
 public abstract class Equipment implements Serializable {
 
