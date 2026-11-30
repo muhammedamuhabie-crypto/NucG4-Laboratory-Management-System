@@ -1,0 +1,9 @@
+target/
+*.class
+data/
+.vscode/
+
+# Local source backups
+*.java.*
+*.bak
+*.backup
