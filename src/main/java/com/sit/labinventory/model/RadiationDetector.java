@@ -3,7 +3,7 @@ package com.sit.labinventory.model;
 import java.time.LocalDate;
 
 /**
- * Represents a radiation detector used in a nuclear engineering laboratory.
+ * Represents a radiation detector used in a nuclear engineering laboratories.
  */
 public class RadiationDetector extends Equipment {
 
