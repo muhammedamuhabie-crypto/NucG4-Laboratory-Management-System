@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Manages equipment borrowing transactions and return history.
+ * Manages equipment borrowing transactions and return history of the users.
  */
 public class BorrowingManager {
 
