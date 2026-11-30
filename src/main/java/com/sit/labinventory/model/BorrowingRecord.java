@@ -5,7 +5,7 @@ import java.time.LocalDate;
 import java.util.Objects;
 
 /**
- * Records the issue and return history of laboratory equipment.
+ * This one Records the issue and return history of laboratory equipment.
  */
 public class BorrowingRecord implements Serializable {
 
