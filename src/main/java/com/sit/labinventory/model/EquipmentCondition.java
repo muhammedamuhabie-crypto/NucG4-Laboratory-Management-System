@@ -1,7 +1,7 @@
 package com.sit.labinventory.model;
 
 /**
- * Describes the current physical or operational condition of laboratory equipment.
+ * Describes the current physical or operational condition of laboratory equipments.
  */
 public enum EquipmentCondition {
     OPERATIONAL,
