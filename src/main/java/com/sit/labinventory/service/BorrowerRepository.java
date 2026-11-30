@@ -20,7 +20,7 @@ public class BorrowerRepository {
     private final Path dataFile;
 
     /**
-     * Creates a borrower repository using the supplied file path.
+     * Creates a borrower repository using the supplied file path of the borrower repository.
      *
      * @param dataFile location of the borrower data file
      */
