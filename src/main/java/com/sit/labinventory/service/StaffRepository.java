@@ -20,7 +20,7 @@ public class StaffRepository {
     private final Path dataFile;
 
     /**
-     * Creates a staff repository using the supplied file path.
+     * Creates a staff repository using the supplied file path of the repository.
      *
      * @param dataFile location of the staff account file
      */
