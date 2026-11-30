@@ -1,7 +1,7 @@
 package com.sit.labinventory.model;
 
 /**
- * Defines the staff roles supported by NucG4.
+ * Here we defines the staff roles supported by NucG4.
  */
 public enum StaffRole {
     DIRECTOR,
