@@ -22,7 +22,7 @@ public class BorrowingRecord implements Serializable {
     private String returnedBy;
 
     /**
-     * Creates a new equipment borrowing transaction.
+     * Creates a new equipment on borrowing transaction.
      *
      * @param transactionId unique transaction identifier
      * @param borrowerId registered borrower identifier
