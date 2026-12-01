@@ -32,7 +32,7 @@ public class BorrowerRepository {
      * Saves borrower records using temporary-file replacement..
      *
      * @param borrowers borrower records to save
-     * @throws IOException if the records cannot be saved
+     * @throws IOException if the records cannot be saved.
      */
     public void save(List<Borrower> borrowers) throws IOException {
         Path absoluteDataFile = dataFile.toAbsolutePath();
