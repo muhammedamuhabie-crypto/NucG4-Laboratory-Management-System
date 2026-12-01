@@ -81,7 +81,7 @@ public class BorrowerRepository {
      *
      * @return saved borrower records, or an empty list when no file exists.
      * @throws IOException if the data file cannot be read.
-     * @throws ClassNotFoundException if a stored class is unavailable
+     * @throws ClassNotFoundException if a stored class is unavailable.
      */
     @SuppressWarnings("unchecked")
     public List<Borrower> load() throws IOException, ClassNotFoundException {
