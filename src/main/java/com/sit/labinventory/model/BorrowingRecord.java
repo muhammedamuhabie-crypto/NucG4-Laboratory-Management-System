@@ -71,7 +71,7 @@ public class BorrowingRecord implements Serializable {
     /**
      * Returns the borrower identifier.
      *
-     * @return borrower identifier
+     * @return borrower identifier.
      */
     public String getBorrowerId() {
         return borrowerId;
