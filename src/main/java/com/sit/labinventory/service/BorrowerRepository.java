@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Stores registered borrowers separately from staff and inventory data.
+ * Stores the registered borrowers separately from staff and inventory data.
  */
 public class BorrowerRepository {
 
