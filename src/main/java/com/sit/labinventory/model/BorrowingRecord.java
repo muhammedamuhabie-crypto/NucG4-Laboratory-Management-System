@@ -89,7 +89,7 @@ public class BorrowingRecord implements Serializable {
     /**
      * Returns the borrowing date.
      *
-     * @return borrowing date
+     * @return borrowing date.
      */
     public LocalDate getBorrowedDate() {
         return borrowedDate;
