@@ -143,7 +143,7 @@ public class BorrowingRecord implements Serializable {
     /**
      * Records the return of the borrowed equipment.
      *
-     * @param returnDate actual return date
+     * @param returnDate actual return date.
      * @param staffName staff member recording the return
      */
     public void markAsReturned(LocalDate returnDate, String staffName) {
