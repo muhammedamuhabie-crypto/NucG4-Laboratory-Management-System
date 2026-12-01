@@ -80,7 +80,7 @@ public class BorrowingRecord implements Serializable {
     /**
      * Returns the equipment asset identifier.
      *
-     * @return asset identifier
+     * @return asset identifier.
      */
     public String getAssetId() {
         return assetId;
