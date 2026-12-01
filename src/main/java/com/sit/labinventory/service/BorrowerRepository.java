@@ -80,7 +80,7 @@ public class BorrowerRepository {
      * Loads saved borrower records.
      *
      * @return saved borrower records, or an empty list when no file exists
-     * @throws IOException if the data file cannot be read
+     * @throws IOException if the data file cannot be read.
      * @throws ClassNotFoundException if a stored class is unavailable
      */
     @SuppressWarnings("unchecked")
