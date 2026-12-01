@@ -171,7 +171,7 @@ public class BorrowingRecord implements Serializable {
      *
      * @param value text to validate.
      * @param fieldName field name used in validation messages.
-     * @return trimmed text
+     * @return trimmed text.
      */
     private String requireText(String value, String fieldName) {
         if (value == null || value.trim().isEmpty()) {
