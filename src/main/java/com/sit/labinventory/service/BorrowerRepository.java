@@ -22,7 +22,7 @@ public class BorrowerRepository {
     /**
      * Creates a borrower repository using the supplied file path of the borrower repository.
      *
-     * @param dataFile location of the borrower data file
+     * @param dataFile location of the borrower data file.
      */
     public BorrowerRepository(Path dataFile) {
         this.dataFile = dataFile;
