@@ -107,7 +107,7 @@ public class BorrowingRecord implements Serializable {
     /**
      * Returns the actual equipment return date.
      *
-     * @return actual return date, or null if equipment has not been returned
+     * @return actual return date, or null if equipment has not been returned.
      */
     public LocalDate getActualReturnDate() {
         return actualReturnDate;
