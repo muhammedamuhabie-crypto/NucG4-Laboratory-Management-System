@@ -167,7 +167,7 @@ public class BorrowingRecord implements Serializable {
     }
 
     /**
-     * Validates and trims a required text value.
+     * Validates and trims the required text value.
      *
      * @param value text to validate
      * @param fieldName field name used in validation messages
