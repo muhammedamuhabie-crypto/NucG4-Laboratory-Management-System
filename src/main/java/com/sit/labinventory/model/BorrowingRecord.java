@@ -125,7 +125,7 @@ public class BorrowingRecord implements Serializable {
     /**
      * Returns the staff member who issued the equipment.
      *
-     * @return issuing staff member
+     * @return issuing staff member.
      */
     public String getIssuedBy() {
         return issuedBy;
