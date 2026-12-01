@@ -134,7 +134,7 @@ public class BorrowingRecord implements Serializable {
     /**
      * Returns the staff member who recorded the return.
      *
-     * @return returning staff member, or null if not returned
+     * @return returning staff member, or null if not returned.
      */
     public String getReturnedBy() {
         return returnedBy;
