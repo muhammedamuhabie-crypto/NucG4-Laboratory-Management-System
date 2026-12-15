@@ -218,7 +218,7 @@ public class MainFrame extends JFrame {
         JButton logoutButton = new JButton("Log Out");
         styleButton(logoutButton, vibrantOrange, Color.WHITE);
         logoutButton.addActionListener(event -> {
-            int choice = JOptionPane.showConfirmDialog(
+            int choice = MessageService.showConfirmationDialog(
                     this,
                     "Are you sure you want to log out?",
                     "Confirm Log Out",
@@ -471,11 +471,13 @@ private JPanel buildFacultyManagementPanel() {
 
             refreshFacultyTable();
 
-            showInformation(
+            MessageService.showSuccess(
+                    this,
                     "Faculty account created successfully.\n\n"
                     + "Name: " + faculty.getFullName()
                     + "\nUsername: " + faculty.getUsername()
-                    + "\nStaff ID: " + faculty.getStaffId()
+                    + "\nStaff ID: " + faculty.getStaffId(),
+                    "Faculty Account Created"
             );
 
             facultyNameField.setText("");
@@ -1030,7 +1032,7 @@ private JPanel createFacultyField(String labelText, JComponent field) {
     private void editSelectedEquipment() {
         Equipment selected = getSelectedEquipment();
         if (selected == null) {
-            showInformation("Select an equipment record first.");
+            MessageService.showWarning(this, "Select an equipment record first.", "Equipment Selection Required");
             return;
         }
 
@@ -1053,13 +1055,14 @@ private JPanel createFacultyField(String labelText, JComponent field) {
     private void deleteSelectedEquipment() {
         Equipment selected = getSelectedEquipment();
         if (selected == null) {
-            showInformation("Select an equipment record first.");
+            MessageService.showWarning(this, "Select an equipment record first.", "Equipment Selection Required");
             return;
         }
 
-        int choice = JOptionPane.showConfirmDialog(this,
+        int choice = MessageService.showConfirmationDialog(this,
                 "Delete " + selected.getName() + " (" + selected.getAssetId() + ")?",
-                "Confirm deletion", JOptionPane.YES_NO_OPTION);
+                "Confirm deletion", JOptionPane.YES_NO_OPTION,
+                JOptionPane.PLAIN_MESSAGE);
 
         if (choice == JOptionPane.YES_OPTION) {
             try {
@@ -1099,8 +1102,9 @@ private JPanel createFacultyField(String labelText, JComponent field) {
                 "Status", status
         };
 
-        int choice = JOptionPane.showConfirmDialog(this, fields,
-                "Record Maintenance", JOptionPane.OK_CANCEL_OPTION);
+        int choice = MessageService.showConfirmationDialog(this, fields,
+                "Record Maintenance", JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.PLAIN_MESSAGE);
 
         if (choice == JOptionPane.OK_OPTION) {
             try {
@@ -1163,8 +1167,9 @@ private JPanel createFacultyField(String labelText, JComponent field) {
                 "Status", status
         };
 
-        int choice = JOptionPane.showConfirmDialog(this, fields,
-                "Edit Maintenance Record", JOptionPane.OK_CANCEL_OPTION);
+        int choice = MessageService.showConfirmationDialog(this, fields,
+                "Edit Maintenance Record", JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.PLAIN_MESSAGE);
 
         if (choice == JOptionPane.OK_OPTION) {
             try {
@@ -1199,7 +1204,7 @@ private JPanel createFacultyField(String labelText, JComponent field) {
         int modelRow = maintenanceTable.convertRowIndexToModel(selectedRow);
         String recordId = maintenanceModel.getValueAt(modelRow, 0).toString();
 
-        int choice = JOptionPane.showConfirmDialog(
+        int choice = MessageService.showConfirmationDialog(
                 this,
                 "Are you sure you want to delete maintenance record " + recordId + "?",
                 "Confirm Maintenance Deletion",
@@ -1256,8 +1261,9 @@ private JPanel createFacultyField(String labelText, JComponent field) {
             "Repair status", status
         };
 
-        int choice = JOptionPane.showConfirmDialog(this, fields,
-                "Edit Fault Report", JOptionPane.OK_CANCEL_OPTION);
+        int choice = MessageService.showConfirmationDialog(this, fields,
+                "Edit Fault Report", JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.PLAIN_MESSAGE);
 
         if (choice == JOptionPane.OK_OPTION) {
             try {
@@ -1289,7 +1295,7 @@ private JPanel createFacultyField(String labelText, JComponent field) {
         int modelRow = faultTable.convertRowIndexToModel(selectedRow);
         String reportId = String.valueOf(faultModel.getValueAt(modelRow, 0));
 
-        int choice = JOptionPane.showConfirmDialog(this,
+        int choice = MessageService.showConfirmationDialog(this,
                 "Are you sure you want to delete fault report " + reportId + "?",
                 "Confirm Fault Report Deletion",
                 JOptionPane.YES_NO_OPTION,
@@ -1315,8 +1321,9 @@ private JPanel createFacultyField(String labelText, JComponent field) {
                 "Fault description", description
         };
 
-        int choice = JOptionPane.showConfirmDialog(this, fields,
-                "Report Equipment Fault", JOptionPane.OK_CANCEL_OPTION);
+        int choice = MessageService.showConfirmationDialog(this, fields,
+                "Report Equipment Fault", JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.PLAIN_MESSAGE);
 
         if (choice == JOptionPane.OK_OPTION) {
             try {
@@ -1390,11 +1397,12 @@ private JPanel createFacultyField(String labelText, JComponent field) {
                 "Phone", phone
         };
 
-        int choice = JOptionPane.showConfirmDialog(
+        int choice = MessageService.showConfirmationDialog(
                 this,
                 fields,
                 "Edit Borrower",
-                JOptionPane.OK_CANCEL_OPTION
+                JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.PLAIN_MESSAGE
         );
 
         if (choice == JOptionPane.OK_OPTION) {
@@ -1409,7 +1417,8 @@ private JPanel createFacultyField(String labelText, JComponent field) {
                 );
 
                 refreshBorrowerTable(borrowerManager.getAllBorrowers());
-                showInformation("Borrower details updated successfully.");
+                MessageService.showSuccess(this, "Borrower details updated successfully.",
+                        "Borrower Updated");
 
             } catch (IllegalArgumentException | IllegalStateException exception) {
                 showError(exception.getMessage());
@@ -1437,7 +1446,7 @@ private JPanel createFacultyField(String labelText, JComponent field) {
         fields.add(new JLabel("Phone:"));
         fields.add(phone);
 
-        int choice = JOptionPane.showConfirmDialog(
+        int choice = MessageService.showConfirmationDialog(
                 this,
                 fields,
                 "Register Borrower",
@@ -1460,9 +1469,11 @@ private JPanel createFacultyField(String labelText, JComponent field) {
 
             refreshBorrowerTable(borrowerManager.getAllBorrowers());
 
-            showInformation(
+            MessageService.showSuccess(
+                    this,
                     "Borrower registered successfully.\nBorrower ID: "
-                            + borrower.getBorrowerId()
+                            + borrower.getBorrowerId(),
+                    "Borrower Registered"
             );
         } catch (IllegalArgumentException | IllegalStateException exception) {
             showError(exception.getMessage());
@@ -1553,7 +1564,7 @@ private JPanel createFacultyField(String labelText, JComponent field) {
         fields.add(new JLabel("Expected Return (YYYY-MM-DD):"));
         fields.add(expectedReturnDate);
 
-        int choice = JOptionPane.showConfirmDialog(
+        int choice = MessageService.showConfirmationDialog(
                 this,
                 fields,
                 "Issue Equipment",
@@ -1582,9 +1593,11 @@ private JPanel createFacultyField(String labelText, JComponent field) {
 
             refreshTables();
 
-            showInformation(
+            MessageService.showSuccess(
+                    this,
                     "Equipment issued successfully.\nTransaction ID: "
-                            + record.getTransactionId()
+                            + record.getTransactionId(),
+                    "Equipment Issued"
             );
         } catch (DateTimeParseException | IllegalArgumentException
                  | IllegalStateException exception) {
@@ -1613,7 +1626,7 @@ private JPanel createFacultyField(String labelText, JComponent field) {
             return;
         }
 
-        int choice = JOptionPane.showConfirmDialog(
+        int choice = MessageService.showConfirmationDialog(
                 this,
                 "Record this equipment as returned today?\nTransaction: "
                         + transactionId,
@@ -1634,7 +1647,8 @@ private JPanel createFacultyField(String labelText, JComponent field) {
             );
 
             refreshTables();
-            showInformation("Equipment return recorded successfully.");
+            MessageService.showSuccess(this, "Equipment return recorded successfully.",
+                    "Equipment Returned");
         } catch (IllegalArgumentException | IllegalStateException exception) {
             showError("Unable to record the return: " + exception.getMessage());
         }
@@ -1846,7 +1860,7 @@ private JPanel createFacultyField(String labelText, JComponent field) {
         JPanel card = new JPanel(new BorderLayout(0, 14));
         card.setBackground(Color.WHITE);
         card.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createMatteBorder(0, 5, 0, 0, accent),
+                BorderFactory.createLineBorder(new Color(222, 228, 226), 1, true),
                 BorderFactory.createEmptyBorder(18, 20, 18, 20)
         ));
 
@@ -2148,8 +2162,7 @@ private JPanel createFacultyField(String labelText, JComponent field) {
      * @param message message to display
      */
     private void showInformation(String message) {
-        JOptionPane.showMessageDialog(this, message,
-                "Information", JOptionPane.INFORMATION_MESSAGE);
+        MessageService.showInformation(this, message, "Information");
     }
 
     /**
@@ -2158,8 +2171,7 @@ private JPanel createFacultyField(String labelText, JComponent field) {
      * @param message message to display
      */
     private void showError(String message) {
-        JOptionPane.showMessageDialog(this, message,
-                "Unable to complete action", JOptionPane.ERROR_MESSAGE);
+        MessageService.showError(this, message, "Unable to complete action");
     }
 }
 

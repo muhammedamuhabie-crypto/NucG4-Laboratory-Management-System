@@ -2,6 +2,7 @@ package com.sit.labinventory.ui;
 
 import com.sit.labinventory.model.Staff;
 import com.sit.labinventory.service.StaffManager;
+import com.sit.labinventory.service.EmailService;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -32,6 +33,14 @@ public class AuthFrame extends JFrame {
     private static final Color TEXT_COLOR = new Color(39, 49, 54);
     private static final Color MUTED_COLOR = new Color(112, 124, 128);
 
+    private final EmailService emailService = new EmailService();
+
+    private JTextField recoveryEmailField;
+    private JTextField recoveryCodeField;
+    private JPasswordField recoveryNewPasswordField;
+    private JPasswordField recoveryConfirmPasswordField;
+    private JButton sendRecoveryCodeButton;
+    private JButton completeRecoveryButton;
     private final StaffManager staffManager;
     private final Consumer<Staff> authenticationHandler;
     private final CardLayout cardLayout;
@@ -134,6 +143,7 @@ public class AuthFrame extends JFrame {
 
         cardPanel.add(buildDirectorSetupPanel(), "DIRECTOR_SETUP");
         cardPanel.add(buildLoginPanel(), "LOGIN");
+        cardPanel.add(buildPasswordRecoveryPanel(), "PASSWORD_RECOVERY");
 
         JPanel rightPanel = new JPanel(new BorderLayout());
         rightPanel.setBackground(WARM_CREAM);
@@ -363,7 +373,19 @@ public class AuthFrame extends JFrame {
                 "Password", loginPasswordField
         ));
 
-        card.add(Box.createVerticalStrut(30));
+        JButton forgotPasswordButton = new JButton("<html><u><font color='#D32F2F'>Forgot Password?</font></u></html>");
+        forgotPasswordButton.setFont(new Font("SansSerif", Font.PLAIN, 13));
+        forgotPasswordButton.setForeground(DEEP_TEAL);
+        forgotPasswordButton.setBorderPainted(false);
+        forgotPasswordButton.setContentAreaFilled(false);
+        forgotPasswordButton.setFocusPainted(false);
+        forgotPasswordButton.setCursor(
+                Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
+        );
+        forgotPasswordButton.setAlignmentX(Component.LEFT_ALIGNMENT);
+        forgotPasswordButton.addActionListener(
+                event -> showPasswordRecovery()
+        );
 
         JButton loginButton = createButton(
                 "Sign In", VIBRANT_ORANGE, Color.WHITE
@@ -378,6 +400,8 @@ public class AuthFrame extends JFrame {
         loginPasswordField.addActionListener(event -> login());
 
         card.add(loginButton);
+        card.add(Box.createVerticalStrut(8));
+        card.add(forgotPasswordButton);
         card.add(Box.createVerticalStrut(20));
 
         JLabel note = createLabel(
@@ -421,6 +445,111 @@ public class AuthFrame extends JFrame {
     /**
      * Creates the initial Director account after validating the form.
      */
+    /**
+     * Builds the staff password recovery screen.
+     *
+     * @return password recovery panel
+     */
+    private JPanel buildPasswordRecoveryPanel() {
+        JPanel outer = new JPanel(new BorderLayout());
+        outer.setBackground(WARM_CREAM);
+
+        JPanel card = new JPanel();
+        card.setBackground(Color.WHITE);
+        card.setBorder(BorderFactory.createEmptyBorder(28, 36, 28, 36));
+        card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
+        card.setPreferredSize(new Dimension(440, 620));
+
+        JLabel eyebrow = createLabel(
+                "ACCOUNT RECOVERY", 13, true, VIBRANT_ORANGE
+        );
+
+        JLabel heading = createLabel(
+                "Reset your password", 27, true, DEEP_TEAL
+        );
+
+        JLabel description = createLabel(
+                "Verify your registered email to choose a new password.",
+                13, false, MUTED_COLOR
+        );
+
+        recoveryEmailField = createTextField(
+                "Enter your registered email"
+        );
+        recoveryCodeField = createTextField(
+                "Enter six-digit verification code"
+        );
+        recoveryNewPasswordField = new JPasswordField();
+        recoveryConfirmPasswordField = new JPasswordField();
+
+        card.add(eyebrow);
+        card.add(Box.createVerticalStrut(10));
+        card.add(heading);
+        card.add(Box.createVerticalStrut(8));
+        card.add(description);
+        card.add(Box.createVerticalStrut(24));
+
+        card.add(createFieldPanel(
+                "Registered Email", recoveryEmailField
+        ));
+        card.add(Box.createVerticalStrut(12));
+
+        sendRecoveryCodeButton = createButton(
+                "Send Verification Code", DEEP_TEAL, Color.WHITE
+        );
+        sendRecoveryCodeButton.setAlignmentX(Component.LEFT_ALIGNMENT);
+        sendRecoveryCodeButton.setMaximumSize(
+                new Dimension(Integer.MAX_VALUE, 46)
+        );
+        sendRecoveryCodeButton.addActionListener(
+                event -> sendRecoveryCode()
+        );
+        card.add(sendRecoveryCodeButton);
+
+        card.add(Box.createVerticalStrut(18));
+        card.add(createFieldPanel(
+                "Verification Code", recoveryCodeField
+        ));
+        card.add(Box.createVerticalStrut(12));
+        card.add(createFieldPanel(
+                "New Password", recoveryNewPasswordField
+        ));
+        card.add(Box.createVerticalStrut(12));
+        card.add(createFieldPanel(
+                "Confirm New Password", recoveryConfirmPasswordField
+        ));
+        card.add(Box.createVerticalStrut(20));
+
+        completeRecoveryButton = createButton(
+                "Reset Password", VIBRANT_ORANGE, Color.WHITE
+        );
+        completeRecoveryButton.setAlignmentX(Component.LEFT_ALIGNMENT);
+        completeRecoveryButton.setMaximumSize(
+                new Dimension(Integer.MAX_VALUE, 48)
+        );
+        completeRecoveryButton.addActionListener(
+                event -> completePasswordRecovery()
+        );
+        card.add(completeRecoveryButton);
+
+        card.add(Box.createVerticalStrut(12));
+
+        JButton backButton = new JButton("Back to Login");
+        backButton.setFont(new Font("SansSerif", Font.PLAIN, 13));
+        backButton.setForeground(DEEP_TEAL);
+        backButton.setBorderPainted(false);
+        backButton.setContentAreaFilled(false);
+        backButton.setFocusPainted(false);
+        backButton.setCursor(
+                Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
+        );
+        backButton.setAlignmentX(Component.LEFT_ALIGNMENT);
+        backButton.addActionListener(event -> showLogin());
+        card.add(backButton);
+
+        outer.add(card, BorderLayout.CENTER);
+        return outer;
+    }
     private void createDirectorAccount() {
         char[] password = newPasswordField.getPassword();
         char[] confirmation = confirmPasswordField.getPassword();
@@ -452,12 +581,11 @@ public class AuthFrame extends JFrame {
             newPasswordField.setText("");
             confirmPasswordField.setText("");
 
-            JOptionPane.showMessageDialog(
+            MessageService.showSuccess(
                     this,
                     "The Director account has been created successfully.\n"
                             + "You can now sign in to NucG4.",
-                    "Account Created",
-                    JOptionPane.INFORMATION_MESSAGE
+                    "Account Created"
             );
 
             showLogin();
@@ -598,8 +726,129 @@ public class AuthFrame extends JFrame {
     /**
      * Displays the login screen.
      */
+    /**
+     * Requests a password recovery verification code.
+     */
+    private void sendRecoveryCode() {
+        String email = getFieldValue(recoveryEmailField);
+
+        if (email.isBlank() || !email.contains("@")
+                || email.endsWith("@")) {
+            showError("Enter a valid registered email address.");
+            return;
+        }
+
+        sendRecoveryCodeButton.setEnabled(false);
+
+        SwingWorker<Void, Void> worker = new SwingWorker<>() {
+            @Override
+            protected Void doInBackground() {
+                staffManager.requestPasswordReset(email, emailService);
+                return null;
+            }
+
+            @Override
+            protected void done() {
+                sendRecoveryCodeButton.setEnabled(true);
+
+                try {
+                    get();
+                } catch (InterruptedException exception) {
+                    Thread.currentThread().interrupt();
+                } catch (java.util.concurrent.ExecutionException exception) {
+                    System.err.println(
+                            "Password recovery email delivery failed."
+                    );
+                }
+
+                MessageService.showInformation(
+                        AuthFrame.this,
+                        "If an active account matches this email, "
+                                + "a verification code has been sent. "
+                                + "Check your inbox and spam folder.",
+                        "Password Recovery"
+                );
+            }
+        };
+
+        worker.execute();
+    }
+
+    /**
+     * Verifies the recovery code and saves the replacement password.
+     */
+    private void completePasswordRecovery() {
+        String email = getFieldValue(recoveryEmailField);
+        String code = getFieldValue(recoveryCodeField);
+
+        char[] password = recoveryNewPasswordField.getPassword();
+        char[] confirmation = recoveryConfirmPasswordField.getPassword();
+
+        try {
+            if (email.isBlank() || code.isBlank()) {
+                showError("Enter your registered email and verification code.");
+                return;
+            }
+
+            if (!Arrays.equals(password, confirmation)) {
+                showError("The new passwords do not match.");
+                return;
+            }
+
+            staffManager.completePasswordReset(email, code, password);
+
+            MessageService.showSuccess(
+                    this,
+                    "Your password has been reset successfully. "
+                            + "You can now sign in with your new password.",
+                    "Password Reset Successful"
+            );
+
+            recoveryCodeField.setText("Enter six-digit verification code");
+            recoveryCodeField.setForeground(MUTED_COLOR);
+            recoveryCodeField.putClientProperty(
+                    "placeholderActive", Boolean.TRUE
+            );
+            recoveryNewPasswordField.setText("");
+            recoveryConfirmPasswordField.setText("");
+            loginPasswordField.setText("");
+
+            showLogin();
+
+        } catch (SecurityException | IllegalArgumentException exception) {
+            showError(exception.getMessage());
+        } catch (IllegalStateException exception) {
+            showError(
+                    "The password could not be saved. Please try again."
+            );
+        } finally {
+            Arrays.fill(password, '\0');
+            Arrays.fill(confirmation, '\0');
+            recoveryNewPasswordField.setText("");
+            recoveryConfirmPasswordField.setText("");
+        }
+    }
     private void showLogin() {
         cardLayout.show(cardPanel, "LOGIN");
+    }
+
+    /**
+     * Displays the password recovery screen.
+     */
+    private void showPasswordRecovery() {
+        recoveryEmailField.setText("Enter your registered email");
+        recoveryEmailField.setForeground(MUTED_COLOR);
+        recoveryEmailField.putClientProperty(
+                "placeholderActive", Boolean.TRUE
+        );
+        recoveryCodeField.setText("Enter six-digit verification code");
+        recoveryCodeField.setForeground(MUTED_COLOR);
+        recoveryCodeField.putClientProperty(
+                "placeholderActive", Boolean.TRUE
+        );
+        recoveryNewPasswordField.setText("");
+        recoveryConfirmPasswordField.setText("");
+        cardLayout.show(cardPanel, "PASSWORD_RECOVERY");
     }
 
     /**
@@ -756,11 +1005,6 @@ public class AuthFrame extends JFrame {
      * @param message error message
      */
     private void showError(String message) {
-        JOptionPane.showMessageDialog(
-                this,
-                message,
-                "NucG4",
-                JOptionPane.ERROR_MESSAGE
-        );
+        MessageService.showError(this, message, "NucG4");
     }
 }

@@ -181,8 +181,11 @@ public class EquipmentDialog extends JDialog {
 
             dispose();
         } catch (IllegalArgumentException exception) {
-            JOptionPane.showMessageDialog(this, exception.getMessage(),
-                    "Check the entered information", JOptionPane.WARNING_MESSAGE);
+            MessageService.showWarning(
+                    this,
+                    exception.getMessage(),
+                    "Check the entered information"
+            );
         }
     }
 

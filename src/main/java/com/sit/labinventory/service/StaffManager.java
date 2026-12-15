@@ -9,6 +9,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
+import java.time.Instant;
+import java.util.Base64;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Manages staff registration, authentication, and account permissions.
@@ -18,6 +25,8 @@ public class StaffManager {
     private final StaffRepository repository;
     private final PasswordService passwordService;
     private final List<Staff> staffAccounts;
+    private final Map<String, PasswordResetToken> passwordResetTokens;
+    private final SecureRandom secureRandom = new SecureRandom();
 
     /**
      * Loads existing staff accounts from the supplied repository.
@@ -29,6 +38,7 @@ public class StaffManager {
         this.repository = repository;
         this.passwordService = passwordService;
         this.staffAccounts = new ArrayList<>();
+        this.passwordResetTokens = new HashMap<>();
 
         loadData();
     }
@@ -147,11 +157,201 @@ public class StaffManager {
     }
 
     /**
+     * Changes the password of the authenticated staff member.
+     *
+     * @param staffId authenticated staff identifier
+     * @param currentPassword current password
+     * @param newPassword new password
+     */
+    public void changePassword(String staffId, char[] currentPassword,
+                               char[] newPassword) {
+        Staff staff = findById(staffId);
+
+        if (staff == null || !staff.isActive()) {
+            throw new SecurityException(
+                    "The staff account is unavailable or inactive."
+            );
+        }
+
+        if (!passwordService.verifyPassword(
+                currentPassword, staff.getPasswordHash())) {
+            throw new SecurityException("The current password is incorrect.");
+        }
+
+        String previousHash = staff.getPasswordHash();
+        String newHash = passwordService.hashPassword(newPassword);
+
+        staff.setPasswordHash(newHash);
+
+        try {
+            saveData();
+        } catch (IllegalStateException exception) {
+            staff.setPasswordHash(previousHash);
+            throw exception;
+        }
+    }
+
+    /**
      * Returns the Faculty directory to an authenticated Director.
      *
      * @param directorId requesting Director's identifier
      * @return Faculty accounts
      */
+    /**
+     * Sends a password recovery code to an active staff account.
+     *
+     * @param email registered staff email address
+     * @param emailService email delivery service
+     */
+    public synchronized void requestPasswordReset(
+            String email, EmailService emailService) {
+        if (email == null || email.isBlank() || emailService == null) {
+            return;
+        }
+
+        String normalizedEmail = email.trim().toLowerCase(Locale.ROOT);
+
+        Staff staff = staffAccounts.stream()
+                .filter(account -> account.isActive()
+                        && account.getEmail().equalsIgnoreCase(normalizedEmail))
+                .findFirst()
+                .orElse(null);
+
+        if (staff == null) {
+            return;
+        }
+
+        String code = String.format(
+                Locale.ROOT, "%06d", secureRandom.nextInt(1_000_000)
+        );
+
+        PasswordResetToken token = new PasswordResetToken(
+                staff.getStaffId(),
+                hashResetCode(code),
+                Instant.now().plusSeconds(600)
+        );
+
+        passwordResetTokens.put(normalizedEmail, token);
+
+        try {
+            emailService.sendPasswordResetCode(normalizedEmail, code);
+        } catch (RuntimeException exception) {
+            passwordResetTokens.remove(normalizedEmail);
+            throw exception;
+        }
+    }
+
+    /**
+     * Verifies a recovery code and changes only the account password.
+     *
+     * @param email registered staff email address
+     * @param code six-digit recovery code
+     * @param newPassword replacement password
+     */
+    public synchronized void completePasswordReset(
+            String email, String code, char[] newPassword) {
+        if (email == null || code == null || newPassword == null) {
+            throw new SecurityException("The recovery details are invalid.");
+        }
+
+        String normalizedEmail = email.trim().toLowerCase(Locale.ROOT);
+        PasswordResetToken token = passwordResetTokens.get(normalizedEmail);
+
+        if (token == null) {
+            throw new SecurityException(
+                    "The verification code is invalid or has expired."
+            );
+        }
+
+        if (Instant.now().isAfter(token.expiresAt)) {
+            passwordResetTokens.remove(normalizedEmail);
+            throw new SecurityException(
+                    "The verification code is invalid or has expired."
+            );
+        }
+
+        if (token.attempts >= 5) {
+            passwordResetTokens.remove(normalizedEmail);
+            throw new SecurityException(
+                    "Too many incorrect attempts. Request a new code."
+            );
+        }
+
+        token.attempts++;
+
+        boolean codeMatches = code.matches("\\d{6}")
+                && MessageDigest.isEqual(
+                        hashResetCode(code).getBytes(
+                                java.nio.charset.StandardCharsets.UTF_8
+                        ),
+                        token.codeHash.getBytes(
+                                java.nio.charset.StandardCharsets.UTF_8
+                        )
+                );
+
+        if (!codeMatches) {
+            if (token.attempts >= 5) {
+                passwordResetTokens.remove(normalizedEmail);
+            }
+
+            throw new SecurityException(
+                    "The verification code is incorrect."
+            );
+        }
+
+        Staff staff = findById(token.staffId);
+
+        if (staff == null || !staff.isActive()
+                || !staff.getEmail().equalsIgnoreCase(normalizedEmail)) {
+            passwordResetTokens.remove(normalizedEmail);
+            throw new SecurityException(
+                    "The staff account is unavailable."
+            );
+        }
+
+        String previousHash = staff.getPasswordHash();
+        String newHash = passwordService.hashPassword(newPassword);
+
+        staff.setPasswordHash(newHash);
+
+        try {
+            saveData();
+            passwordResetTokens.remove(normalizedEmail);
+        } catch (IllegalStateException exception) {
+            staff.setPasswordHash(previousHash);
+            throw exception;
+        }
+    }
+
+    private String hashResetCode(String code) {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            byte[] hash = digest.digest(
+                    code.getBytes(java.nio.charset.StandardCharsets.UTF_8)
+            );
+            return Base64.getEncoder().encodeToString(hash);
+        } catch (NoSuchAlgorithmException exception) {
+            throw new IllegalStateException(
+                    "The verification code could not be processed.",
+                    exception
+            );
+        }
+    }
+
+    private static class PasswordResetToken {
+
+        private final String staffId;
+        private final String codeHash;
+        private final Instant expiresAt;
+        private int attempts;
+
+        private PasswordResetToken(
+                String staffId, String codeHash, Instant expiresAt) {
+            this.staffId = staffId;
+            this.codeHash = codeHash;
+            this.expiresAt = expiresAt;
+        }
+    }
     public List<Staff> getFacultyMembers(String directorId) {
         requireDirector(directorId);
 
