@@ -204,7 +204,7 @@ public class Staff implements Serializable {
     }
 
     /**
-     * Changes the account's active status.
+     * Changes the account's active status of the account.
      *
      * @param active new account status
      */

@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.time.LocalDate;
 
 /**
+ *
  * Stores a maintenance activity performed or planned for a piece of equipment.
  */
 public class MaintenanceRecord implements Serializable {

@@ -13,26 +13,26 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Stores registered borrowers separately from staff and inventory data.
+ * Stores the registered borrowers separately from staff and inventory data.
  */
 public class BorrowerRepository {
 
     private final Path dataFile;
 
     /**
-     * Creates a borrower repository using the supplied file path.
+     * Creates a borrower repository using the supplied file path of the borrower repository.
      *
-     * @param dataFile location of the borrower data file
+     * @param dataFile location of the borrower data file.
      */
     public BorrowerRepository(Path dataFile) {
         this.dataFile = dataFile;
     }
 
     /**
-     * Saves borrower records using temporary-file replacement.
+     * Saves borrower records using temporary-file replacement..
      *
-     * @param borrowers borrower records to save
-     * @throws IOException if the records cannot be saved
+     * @param borrowers borrower records to save.
+     * @throws IOException if the records cannot be saved.
      */
     public void save(List<Borrower> borrowers) throws IOException {
         Path absoluteDataFile = dataFile.toAbsolutePath();
@@ -79,9 +79,9 @@ public class BorrowerRepository {
     /**
      * Loads saved borrower records.
      *
-     * @return saved borrower records, or an empty list when no file exists
-     * @throws IOException if the data file cannot be read
-     * @throws ClassNotFoundException if a stored class is unavailable
+     * @return saved borrower records, or an empty list when no file exists.
+     * @throws IOException if the data file cannot be read.
+     * @throws ClassNotFoundException if a stored class is unavailable.
      */
     @SuppressWarnings("unchecked")
     public List<Borrower> load() throws IOException, ClassNotFoundException {

@@ -3,7 +3,8 @@ package com.sit.labinventory.model;
 import java.time.LocalDate;
 
 /**
- * Represents a personal or area dosimeter used to monitor radiation exposure.
+ * Represents a personal or area dosimeter used to monitor radiation exposure while keeping material change 
+ * inconsiderable through the system.
  */
 public class Dosimeter extends Equipment {
 

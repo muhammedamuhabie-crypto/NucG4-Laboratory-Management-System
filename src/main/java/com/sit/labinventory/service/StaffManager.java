@@ -18,7 +18,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Manages staff registration, authentication, and account permissions.
+ * Manages staff registration, authentication, and account permissions of the system.
  */
 public class StaffManager {
 

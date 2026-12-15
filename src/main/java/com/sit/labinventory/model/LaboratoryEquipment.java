@@ -3,7 +3,7 @@ package com.sit.labinventory.model;
 import java.time.LocalDate;
 
 /**
- * Represents laboratory equipment that is not classified as a detector or dosimeter.
+ * Represents laboratory equipment that is not classified as a detector or/and dosimeter.
  */
 public class LaboratoryEquipment extends Equipment {
 

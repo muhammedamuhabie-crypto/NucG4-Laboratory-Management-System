@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.time.LocalDate;
 
 /**
+*
  * Records a fault reported for laboratory equipment and its repair progress.
  */
 public class FaultReport implements Serializable {

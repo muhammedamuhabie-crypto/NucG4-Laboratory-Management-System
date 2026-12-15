@@ -5,7 +5,7 @@ import java.time.LocalDate;
 import java.util.Objects;
 
 /**
- * Records the issue and return history of laboratory equipment.
+ * This one Records the issue and return history of laboratory equipment.
  */
 public class BorrowingRecord implements Serializable {
 
@@ -22,7 +22,7 @@ public class BorrowingRecord implements Serializable {
     private String returnedBy;
 
     /**
-     * Creates a new equipment borrowing transaction.
+     * Creates a brand new equipment on borrowing transaction.
      *
      * @param transactionId unique transaction identifier
      * @param borrowerId registered borrower identifier
@@ -71,7 +71,7 @@ public class BorrowingRecord implements Serializable {
     /**
      * Returns the borrower identifier.
      *
-     * @return borrower identifier
+     * @return borrower identifier.
      */
     public String getBorrowerId() {
         return borrowerId;
@@ -80,7 +80,7 @@ public class BorrowingRecord implements Serializable {
     /**
      * Returns the equipment asset identifier.
      *
-     * @return asset identifier
+     * @return asset identifier.
      */
     public String getAssetId() {
         return assetId;
@@ -89,7 +89,7 @@ public class BorrowingRecord implements Serializable {
     /**
      * Returns the borrowing date.
      *
-     * @return borrowing date
+     * @return borrowing date.
      */
     public LocalDate getBorrowedDate() {
         return borrowedDate;
@@ -107,7 +107,7 @@ public class BorrowingRecord implements Serializable {
     /**
      * Returns the actual equipment return date.
      *
-     * @return actual return date, or null if equipment has not been returned
+     * @return actual return date, or null if equipment has not been returned.
      */
     public LocalDate getActualReturnDate() {
         return actualReturnDate;
@@ -125,7 +125,7 @@ public class BorrowingRecord implements Serializable {
     /**
      * Returns the staff member who issued the equipment.
      *
-     * @return issuing staff member
+     * @return issuing staff member.
      */
     public String getIssuedBy() {
         return issuedBy;
@@ -134,7 +134,7 @@ public class BorrowingRecord implements Serializable {
     /**
      * Returns the staff member who recorded the return.
      *
-     * @return returning staff member, or null if not returned
+     * @return returning staff member, or null if not returned.
      */
     public String getReturnedBy() {
         return returnedBy;
@@ -143,7 +143,7 @@ public class BorrowingRecord implements Serializable {
     /**
      * Records the return of the borrowed equipment.
      *
-     * @param returnDate actual return date
+     * @param returnDate actual return date.
      * @param staffName staff member recording the return
      */
     public void markAsReturned(LocalDate returnDate, String staffName) {
@@ -167,11 +167,11 @@ public class BorrowingRecord implements Serializable {
     }
 
     /**
-     * Validates and trims a required text value.
+     * Validates & trims the required text value.
      *
-     * @param value text to validate
-     * @param fieldName field name used in validation messages
-     * @return trimmed text
+     * @param value text to validate.
+     * @param fieldName field name used in validation messages.
+     * @return trimmed text.
      */
     private String requireText(String value, String fieldName) {
         if (value == null || value.trim().isEmpty()) {
