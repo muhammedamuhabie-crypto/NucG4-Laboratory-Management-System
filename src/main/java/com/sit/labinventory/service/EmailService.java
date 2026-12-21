@@ -16,7 +16,7 @@ import java.util.Properties;
 public class EmailService {
 
     /**
-     * Sends a password recovery verification code.
+     * Sends a password recovery verification code for users.
      *
      * @param recipient registered staff email address
      * @param code six-digit verification code
