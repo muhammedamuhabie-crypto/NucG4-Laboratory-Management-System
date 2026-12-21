@@ -47,7 +47,7 @@ public class StaffManager {
      * Creates the first Director account during initial application setup.
      *
      * @param fullName Director's full name
-     * @param dateOfBirth Director's date of birth
+     * @param dateOfBirth Director's date of the  birth
      * @param email Director's email address
      * @param username Director's login username
      * @param password Director's password
