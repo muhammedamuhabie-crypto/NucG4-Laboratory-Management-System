@@ -22,7 +22,7 @@ public class BorrowingRepository {
     /**
      * Creates a repository using the specified storage file.
      *
-     * @param dataFile path to the borrowing records file
+     * @param dataFile path to the borrowing records the file
      */
     public BorrowingRepository(Path dataFile) {
         if (dataFile == null) {
