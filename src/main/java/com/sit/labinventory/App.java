@@ -25,7 +25,7 @@ public class App {
     /**
      * Creates application services and opens the staff access screen.
      *
-     * @param args command-line arguments supplied when the application starts
+     * @param args command-line arguments supplied when the application when starts
      */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
