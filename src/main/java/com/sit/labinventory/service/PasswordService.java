@@ -7,7 +7,7 @@ import java.security.SecureRandom;
 import java.util.Base64;
 
 /**
- * Provides secure password hashing and verification for staff accounts.
+ * Provides secure password hashing and verification for the staff accounts.
  */
 public class PasswordService {
 
