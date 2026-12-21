@@ -29,7 +29,7 @@ public class StaffRepository {
     }
 
     /**
-     * Saves the supplied staff accounts using temporary-file replacement.
+     * Saves the supplied staff accounts by using temporary-file replacement.
      *
      * @param staffAccounts staff accounts to save
      * @throws IOException if the accounts cannot be saved
