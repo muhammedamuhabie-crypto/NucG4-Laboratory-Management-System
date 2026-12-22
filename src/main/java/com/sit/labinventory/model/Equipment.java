@@ -64,7 +64,6 @@ public abstract class Equipment implements Serializable {
     public String getName() {
         return name;
     }
-
     /**
      * Updates the equipment name.
      *
