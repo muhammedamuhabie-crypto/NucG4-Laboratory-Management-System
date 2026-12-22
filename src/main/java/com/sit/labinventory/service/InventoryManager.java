@@ -126,6 +126,7 @@ public class InventoryManager {
      * @param details work description
      * @param status maintenance status
      */
+    
     public void addMaintenanceRecord(String assetId, LocalDate date,
                                      String performedBy, String details, String status) {
         requireEquipment(assetId);
