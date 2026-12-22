@@ -11,6 +11,7 @@ import java.util.UUID;
 /**
  * Manages borrower registration, retrieval, searching, and data persistence.
  */
+
 public class BorrowerManager {
 
     private final BorrowerRepository repository;
