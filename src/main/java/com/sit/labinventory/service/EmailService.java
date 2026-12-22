@@ -66,6 +66,7 @@ public class EmailService {
                             + "This code expires in 10 minutes and can only be used once.\n"
                             + "If you did not request this code, you can ignore this email."
             );
+            
 
             Transport.send(message);
         } catch (Exception exception) {
