@@ -12,6 +12,7 @@ import java.time.format.DateTimeParseException;
 
 /**
  * Provides a form for creating or editing an equipment record.
+ *
  */
 public class EquipmentDialog extends JDialog {
 
