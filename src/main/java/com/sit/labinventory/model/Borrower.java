@@ -19,6 +19,7 @@ public class Borrower implements Serializable {
     private String phone;
     private final LocalDate registrationDate;
 
+ 
     /**
      * Creates a borrower record.
      *
