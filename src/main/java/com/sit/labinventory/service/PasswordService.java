@@ -9,6 +9,7 @@ import java.util.Base64;
 /**
  * Provides secure password hashing and verification for the staff accounts.
  */
+
 public class PasswordService {
 
     private static final String ALGORITHM = "PBKDF2WithHmacSHA256";
