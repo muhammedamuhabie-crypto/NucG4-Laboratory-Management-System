@@ -111,5 +111,3 @@ public final class MessageService {
         return label;
     }
 }
-
-
