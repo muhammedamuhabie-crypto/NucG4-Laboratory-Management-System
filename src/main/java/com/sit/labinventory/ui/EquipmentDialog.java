@@ -147,6 +147,7 @@ public class EquipmentDialog extends JDialog {
     }
 
     /**
+    *
      * Validates the entered values and creates the appropriate equipment subclass.
      */
     private void saveEquipment() {
