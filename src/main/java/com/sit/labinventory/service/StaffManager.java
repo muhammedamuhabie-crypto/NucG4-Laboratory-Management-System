@@ -158,7 +158,7 @@ public class StaffManager {
 
     /**
      * Changes the password of the authenticated staff member.
-     *
+    
      * @param staffId authenticated staff identifier
      * @param currentPassword current password
      * @param newPassword new password
