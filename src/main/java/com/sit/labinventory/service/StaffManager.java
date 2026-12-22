@@ -204,6 +204,7 @@ public class StaffManager {
      * @param email registered staff email address
      * @param emailService email delivery service
      */
+    
     public synchronized void requestPasswordReset(
             String email, EmailService emailService) {
         if (email == null || email.isBlank() || emailService == null) {
