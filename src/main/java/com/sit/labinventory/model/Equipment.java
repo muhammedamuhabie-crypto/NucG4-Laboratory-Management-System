@@ -54,7 +54,6 @@ public abstract class Equipment implements Serializable {
     public String getAssetId() {
         return assetId;
     }
-
     
     /**
      * Returns the equipment name.
