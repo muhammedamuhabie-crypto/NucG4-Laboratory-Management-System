@@ -1,7 +1,6 @@
 package com.sit.labinventory.service;
 
 import com.sit.labinventory.model.Borrower;
-
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
