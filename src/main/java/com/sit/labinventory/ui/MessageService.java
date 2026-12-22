@@ -12,6 +12,7 @@ public final class MessageService {
     private static final Color CONFIRMATION_COLOR = new Color(66, 66, 66);
 
     private MessageService() {
+
     }
 
     public static void showSuccess(
