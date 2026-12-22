@@ -41,6 +41,7 @@ public class RadiationDetector extends Equipment {
     public String getDetectorType() {
         return detectorType;
     }
+    
 
     /**
      * Updates the detector technology or type.
