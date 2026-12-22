@@ -5,7 +5,6 @@ import com.sit.labinventory.model.Equipment;
 import com.sit.labinventory.model.EquipmentCondition;
 import com.sit.labinventory.model.LaboratoryEquipment;
 import com.sit.labinventory.model.RadiationDetector;
-
 import javax.swing.*;
 import java.awt.*;
 import java.time.LocalDate;
