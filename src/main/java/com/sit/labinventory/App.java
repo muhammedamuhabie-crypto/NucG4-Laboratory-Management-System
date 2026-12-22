@@ -95,7 +95,6 @@ public class App {
      */
     /**
      * Opens the login screen and connects authentication to the dashboard.
-     *
      * @param staffManager service responsible for staff accounts
      * @param inventoryManager service responsible for equipment
      * @param borrowerManager service responsible for borrowers
