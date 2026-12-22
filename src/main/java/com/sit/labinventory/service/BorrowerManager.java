@@ -22,6 +22,7 @@ public class BorrowerManager {
      *
      * @param repository repository used to store borrower records
      */
+    
     public BorrowerManager(BorrowerRepository repository) {
         this.repository = repository;
         this.borrowers = new ArrayList<>();
