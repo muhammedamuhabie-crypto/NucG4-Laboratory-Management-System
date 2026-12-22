@@ -22,6 +22,7 @@ public class Staff implements Serializable {
     private final StaffRole role;
     private boolean active;
 
+    
     /**
      * Creates a staff account with its initial profile information.
      *
