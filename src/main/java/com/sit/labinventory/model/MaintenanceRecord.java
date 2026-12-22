@@ -7,6 +7,7 @@ import java.time.LocalDate;
  *
  * Stores a maintenance activity performed or planned for a piece of equipment.
  */
+
 public class MaintenanceRecord implements Serializable {
 
     private static final long serialVersionUID = 1L;
