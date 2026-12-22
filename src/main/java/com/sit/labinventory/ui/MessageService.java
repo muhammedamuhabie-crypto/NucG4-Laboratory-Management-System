@@ -52,6 +52,7 @@ public final class MessageService {
                 messageType
         );
     }
+    
     public static int showConfirmationDialog(
             Component parent,
             Object message,
