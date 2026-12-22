@@ -18,7 +18,6 @@ import java.util.List;
 public class BorrowingRepository {
 
     private final Path dataFile;
-
     
     /**
      * Creates a repository using the specified storage file.
