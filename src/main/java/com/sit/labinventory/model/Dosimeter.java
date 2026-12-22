@@ -6,6 +6,7 @@ import java.time.LocalDate;
  * Represents a personal or area dosimeter used to monitor radiation exposure while keeping material change 
  * inconsiderable through the system.
  */
+
 public class Dosimeter extends Equipment {
 
     private static final long serialVersionUID = 1L;
