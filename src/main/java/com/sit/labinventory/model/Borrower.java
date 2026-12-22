@@ -3,7 +3,6 @@ package com.sit.labinventory.model;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.Objects;
-
 /**
   * Represents a student or staff member register ed as a laboratory borrower.
  */
