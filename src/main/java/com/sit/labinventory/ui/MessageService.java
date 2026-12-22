@@ -108,6 +108,7 @@ public final class MessageService {
         );
 
         label.setForeground(color);
+        
         return label;
     }
 }
