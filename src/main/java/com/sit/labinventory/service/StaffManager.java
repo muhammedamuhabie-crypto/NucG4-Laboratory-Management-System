@@ -103,6 +103,7 @@ public class StaffManager {
      * @param photoPath profile photograph location
      * @return newly registered Faculty account
      */
+    
     public Staff registerFaculty(String directorId, String fullName,
                                  LocalDate dateOfBirth, String email,
                                  String username, char[] password,
