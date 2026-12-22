@@ -1,6 +1,7 @@
 package com.sit.labinventory.service;
 
 import jakarta.mail.Authenticator;
+
 import jakarta.mail.Message;
 import jakarta.mail.PasswordAuthentication;
 import jakarta.mail.Session;
