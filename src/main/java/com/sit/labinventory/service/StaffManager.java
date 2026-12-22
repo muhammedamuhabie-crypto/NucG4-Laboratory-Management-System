@@ -20,6 +20,7 @@ import java.util.Map;
 /**
  * Manages staff registration, authentication, and account permissions of the system.
  */
+
 public class StaffManager {
 
     private final StaffRepository repository;
