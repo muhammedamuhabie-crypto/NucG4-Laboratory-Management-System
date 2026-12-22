@@ -29,6 +29,7 @@ public class BorrowingManager {
      * @param inventoryManager equipment inventory manager
      * @param borrowerManager borrower directory manager
      */
+    
     public BorrowingManager(
             BorrowingRepository repository,
             InventoryManager inventoryManager,
