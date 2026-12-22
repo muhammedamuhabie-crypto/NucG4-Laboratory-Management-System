@@ -32,6 +32,7 @@ public abstract class Equipment implements Serializable {
      * @param nextMaintenanceDate planned maintenance date
      * @param description additional equipment details
      */
+    
     protected Equipment(String assetId, String name, String location,
                         EquipmentCondition condition, String assignedUser,
                         LocalDate calibrationDate, LocalDate nextMaintenanceDate,
