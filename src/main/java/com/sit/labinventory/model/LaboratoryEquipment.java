@@ -12,6 +12,7 @@ public class LaboratoryEquipment extends Equipment {
     private String equipmentType;
 
     /**
+     *
      * Creates a general laboratory equipment record.
      *
      * @param assetId unique asset identifier
