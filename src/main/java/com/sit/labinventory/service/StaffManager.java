@@ -55,7 +55,6 @@ public class StaffManager {
      * @param photoPath profile photograph location
      * @return newly created Director account
      */
-    
     public Staff createInitialDirector(String fullName, LocalDate dateOfBirth,
                                        String email, String username,
                                        char[] password, String photoPath) {
