@@ -15,7 +15,6 @@ import java.util.List;
 /**
  *  Handles persistent storage of equipment borrowing transactions.
  */
-
 public class BorrowingRepository {
 
     private final Path dataFile;
