@@ -15,6 +15,7 @@ import java.util.UUID;
 /**
  * Manages equipment borrowing transactions and return history of the users.
  */
+
 public class BorrowingManager {
 
     private final BorrowingRepository repository;
