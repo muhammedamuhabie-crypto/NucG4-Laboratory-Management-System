@@ -201,3 +201,5 @@ public abstract class Equipment implements Serializable {
         return value.trim();
     }
 }
+
+
