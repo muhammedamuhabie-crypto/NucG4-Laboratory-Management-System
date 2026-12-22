@@ -44,7 +44,7 @@ public class Borrower implements Serializable {
                 registrationDate, "Registration date is required."
         );
     }
-
+ 
     /**
      * Returns the borrower identifier.
      *
