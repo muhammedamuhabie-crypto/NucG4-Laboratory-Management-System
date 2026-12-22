@@ -55,6 +55,7 @@ public abstract class Equipment implements Serializable {
         return assetId;
     }
 
+    
     /**
      * Returns the equipment name.
      *
