@@ -36,6 +36,7 @@ public class InventoryRepository {
      * @param equipment equipment records to save
      * @param maintenanceRecords maintenance records to save
      * @param faultReports fault reports to save
+     *
      * @throws IOException if the data cannot be written
      */
     public void save(List<Equipment> equipment,
