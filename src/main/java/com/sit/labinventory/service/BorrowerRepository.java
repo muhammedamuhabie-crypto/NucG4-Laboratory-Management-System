@@ -14,6 +14,7 @@ import java.util.List;
 
 /**
  * Stores the registered borrowers separately from staff and inventory data.
+ *
  */
 public class BorrowerRepository {
 
