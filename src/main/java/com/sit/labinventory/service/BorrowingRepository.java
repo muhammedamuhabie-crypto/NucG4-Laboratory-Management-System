@@ -36,7 +36,7 @@ public class BorrowingRepository {
     }
 
     /**
-     * Saves all borrowing records to persistent storage.
+     *  Saves all borrowing records to persistent storage.
      *
      * @param records borrowing records to save
      * @throws IOException if the records cannot be saved
