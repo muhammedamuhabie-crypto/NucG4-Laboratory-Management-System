@@ -30,7 +30,7 @@ public class BorrowerRepository {
     }
 
     /**
-     * Saves borrower records using temporary-file replacement..
+     * saves borrower records using temporary-file replacement..
      *
      * @param borrowers borrower records to save.
      * @throws IOException if the records cannot be saved.
