@@ -22,9 +22,9 @@ public class Borrower implements Serializable {
     /**
      * Creates a borrower record.
      *
-     * @param borrowerId unique borrower identifier
+     *  @param borrowerId unique borrower identifier
      * @param fullName borrower's full name
-     * @param borrowerType student or staff
+     *  @param borrowerType student or staff
      * @param department department, programme, or class
      * @param email contact email address
      * @param phone contact telephone number
