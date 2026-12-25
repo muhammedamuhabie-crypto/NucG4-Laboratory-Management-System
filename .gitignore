@@ -7,3 +7,6 @@ data/
 *.java.*
 *.bak
 *.backup
+
+# Private demonstration credentials
+DEMO_CREDENTIALS.txt

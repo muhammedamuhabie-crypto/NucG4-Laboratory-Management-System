@@ -1,4 +1,4 @@
-﻿# NucG4 – Laboratory Management System
+# NucG4 – Laboratory Management System
 
 A Java Swing-based Laboratory Management System developed by students of the Nuclear Engineering Department at Shaggar Institute of Technology (SIT).
 
@@ -17,52 +17,71 @@ The system provides tools for organizing equipment records, managing borrowers, 
 - Equipment fault reporting
 - Staff management
 - Role-based access for Directors and Faculty
+- Password recovery through email verification
 - Local storage of application records
 
-## Technology
+## Technology and Dependencies
 
-- Java 17+
-- Java Swing
+- Java 17 – Programming language
+- Java Swing – Desktop graphical user interface
+- Jakarta Mail 2.0.1 – Email delivery for password recovery
+- Apache Maven – Dependency management and build automation
 - Object-Oriented Programming
-- Git and GitHub
+- Git and GitHub – Version control and collaboration
 
 ## Project Structure
 
     NucG4-Laboratory-Management-System/
     ├── src/
     │   └── main/
-    │       └── java/
-    │           └── com/sit/labinventory/
-    │               ├── App.java
-    │               ├── model/
-    │               ├── service/
-    │               └── ui/
+    │       ├── java/
+    │       │   └── com/sit/labinventory/
+    │       │       ├── App.java
+    │       │       ├── model/
+    │       │       ├── service/
+    │       │       └── ui/
+    │       └── resources/
+    │           └── images/
     ├── docs/
-    ├── nucg4-icon.png
-    ├── nucg4-logo.png
+    ├── data/
     ├── pom.xml
+    ├── .gitignore
     └── README.md
 
 ## Requirements
 
-- JDK 17 or later
+- JDK 17 or later (required to run the application)
+- Apache Maven 3.9 or later
 - Windows, Linux, or macOS
+- Internet connection for email-based password recovery
 
-## Compile and Run
+## Build and Run
 
-Compile the Java source files:
+Open a terminal in the project directory.
 
-    New-Item -ItemType Directory -Force .\target\manual-classes | Out-Null
-    $sources = Get-ChildItem .\src\main\java -Recurse -Filter *.java
-    javac --release 17 -encoding UTF-8 -d .\target\manual-classes $sources.FullName
+Build the project:
 
-Run the application:
+    mvn clean package
 
-    java -cp .\target\manual-classes com.sit.labinventory.App
+Run the standalone executable JAR:
+
+    java -jar target/nuclear-lab-inventory-1.0.0.jar
+
+Alternatively, run directly through Maven during development:
+
+    mvn exec:java
+
+The executable JAR includes the required application dependencies. Maven automatically downloads the dependencies specified in pom.xml when building the project.
 
 ## Data Storage
 
 The application stores its local records in the data directory. Runtime data files are excluded from Git to avoid publishing local application records.
+
+## Demo Accounts
+
+Separate Director and Faculty demonstration credentials are provided in the DEMO_CREDENTIALS.txt file for academic evaluation.
+
+These accounts are intended for demonstration purposes only.
 
 ## Development Team
 

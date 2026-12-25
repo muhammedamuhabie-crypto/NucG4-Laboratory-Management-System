@@ -1,4 +1,4 @@
-﻿# NucG4 – Team Task Distribution
+# NucG4 – Team Task Distribution
 
 ## Project Information
 
@@ -7,7 +7,7 @@
 - **Programming Language:** Java
 - **Development Team:** Five Members
 
-## 1. Muhammed – Main Project and Integration
+## 1. Muhammed A. Muhabie – Main Project and Integration
 
 **Responsibility:** Main application structure, authentication, user interface, inventory coordination, borrower management, and integration of the main application.
 
@@ -24,7 +24,7 @@ Assigned classes:
 - `BorrowerManager.java`
 - `BorrowerRepository.java`
 
-## 2. Lemmessa – Equipment and Borrowing Management
+## 2. Lamessa T. Halake – Equipment and Borrowing Management
 
 **Responsibility:** Equipment models, equipment information, equipment conditions, and coordination of borrowing operations.
 
@@ -37,7 +37,7 @@ Assigned classes:
 - `RadiationDetector.java`
 - `BorrowingManager.java`
 
-## 3. Yonas – Borrowing Records and Transaction Support
+## 3. Yonas A. Aseme – Borrowing Records and Transaction Support
 
 **Responsibility:** Borrowing transaction records, borrowing status, and borrowing data persistence.
 
@@ -58,7 +58,7 @@ Assigned classes:
 - `Equipment.java`
 - `EquipmentCondition.java`
 
-## 5. Adulmenan – Staff Management
+## 5. Abdulmenan M. Abadilbi – Staff Management
 
 **Responsibility:** Staff information, staff roles, staff management, and staff account data access.
 
@@ -83,8 +83,8 @@ Assigned classes:
 
 `Equipment.java` and `EquipmentCondition.java` appear in both the Equipment and Maintenance assignments because both areas depend on them.
 
-Lemmessa and Abdisa must coordinate changes to these shared classes to avoid conflicting versions.
+Lamessa and Abdisa must coordinate changes to these shared classes to avoid conflicting versions.
 
 ## Repository Purpose
 
-This repository contains selected Java source files organized by team responsibility to document and coordinate individual contributions. It is not a replacement for the complete working application.
+This repository contains the complete NucG4 Laboratory Management System, including its Java source code, resources, Maven configuration, and project documentation. The team task distribution document records the responsibilities assigned to each member.
