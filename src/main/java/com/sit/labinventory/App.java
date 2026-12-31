@@ -8,6 +8,8 @@ import com.sit.labinventory.service.BorrowerRepository;
 import com.sit.labinventory.service.BorrowingManager;
 import com.sit.labinventory.service.BorrowingRepository;
 import com.sit.labinventory.service.PasswordService;
+import com.sit.labinventory.service.SafetyRecordManager;
+import com.sit.labinventory.service.SafetyRecordRepository;
 import com.sit.labinventory.service.StaffManager;
 import com.sit.labinventory.service.StaffRepository;
 import com.sit.labinventory.ui.AuthFrame;
@@ -18,14 +20,14 @@ import javax.swing.UIManager;
 import java.nio.file.Path;
 
 /**
- * Starts the NucG4 Nuclear Laboratory Management System.
+ * Starts the NucG4 Laboratory Management System.
  */
 public class App {
 
     /**
      * Creates application services and opens the staff access screen.
      *
-     * @param args command-line arguments supplied when the application when starts
+     * @param args command-line arguments
      */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
@@ -65,8 +67,6 @@ public class App {
 
             borrowerManager.loadData();
 
-            
-
             BorrowingRepository borrowingRepository =
                     new BorrowingRepository(
                             Path.of("data", "borrowings.dat")
@@ -81,30 +81,41 @@ public class App {
 
             borrowingManager.loadData();
 
+            SafetyRecordRepository safetyRecordRepository =
+                    new SafetyRecordRepository(
+                            Path.of("data", "safety-records.dat")
+                    );
+
+            SafetyRecordManager safetyRecordManager =
+                    new SafetyRecordManager(safetyRecordRepository);
+
+            safetyRecordManager.loadData();
+
             showLoginScreen(
                     staffManager,
                     inventoryManager,
                     borrowerManager,
-                    borrowingManager
+                    borrowingManager,
+                    safetyRecordManager
             );
         });
     }
 
     /**
-     * Applies the operating system's default Swing appearance when available.
-     */
-    /**
      * Opens the login screen and connects authentication to the dashboard.
+     *
      * @param staffManager service responsible for staff accounts
      * @param inventoryManager service responsible for equipment
      * @param borrowerManager service responsible for borrowers
      * @param borrowingManager service responsible for borrowing transactions
+     * @param safetyRecordManager service responsible for safety records
      */
     private static void showLoginScreen(
             StaffManager staffManager,
             InventoryManager inventoryManager,
             BorrowerManager borrowerManager,
-            BorrowingManager borrowingManager) {
+            BorrowingManager borrowingManager,
+            SafetyRecordManager safetyRecordManager) {
 
         AuthFrame authFrame = new AuthFrame(
                 staffManager,
@@ -114,12 +125,14 @@ public class App {
                             staffManager,
                             borrowerManager,
                             borrowingManager,
+                            safetyRecordManager,
                             authenticatedStaff,
                             () -> showLoginScreen(
                                     staffManager,
                                     inventoryManager,
                                     borrowerManager,
-                                    borrowingManager
+                                    borrowingManager,
+                                    safetyRecordManager
                             )
                     );
 
@@ -129,6 +142,10 @@ public class App {
 
         authFrame.setVisible(true);
     }
+
+    /**
+     * Applies the operating system's default Swing appearance when available.
+     */
     private static void setApplicationLookAndFeel() {
         try {
             UIManager.setLookAndFeel(

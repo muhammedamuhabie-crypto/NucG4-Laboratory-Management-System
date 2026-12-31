@@ -13,6 +13,10 @@ import com.sit.labinventory.service.InventoryManager;
 import com.sit.labinventory.service.BorrowerManager;
 import com.sit.labinventory.service.BorrowingManager;
 
+import com.sit.labinventory.model.EmergencyReport;
+import com.sit.labinventory.model.UnrepairableDeclaration;
+import com.sit.labinventory.service.SafetyRecordManager;
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.plaf.basic.BasicTabbedPaneUI;
@@ -31,6 +35,11 @@ public class MainFrame extends JFrame {
     private final StaffManager staffManager;
     private final BorrowerManager borrowerManager;
     private final BorrowingManager borrowingManager;
+    private final SafetyRecordManager safetyRecordManager;
+    private final DefaultTableModel emergencyModel;
+    private final JTable emergencyTable;
+    private final DefaultTableModel unrepairableModel;
+    private final JTable unrepairableTable;
     private final Staff authenticatedStaff;
     private final Runnable logoutHandler;
     private final DefaultTableModel equipmentModel;
@@ -91,12 +100,13 @@ public class MainFrame extends JFrame {
      * @param manager application inventory manager
      */
     public MainFrame(InventoryManager manager, StaffManager staffManager,
-                     BorrowerManager borrowerManager, BorrowingManager borrowingManager,
+                     BorrowerManager borrowerManager, BorrowingManager borrowingManager, SafetyRecordManager safetyRecordManager,
                      Staff authenticatedStaff, Runnable logoutHandler) {
         this.manager = manager;
         this.staffManager = staffManager;
         this.borrowerManager = borrowerManager;
         this.borrowingManager = borrowingManager;
+        this.safetyRecordManager = safetyRecordManager;
         this.authenticatedStaff = authenticatedStaff;
         this.logoutHandler = logoutHandler;
         this.equipmentModel = createTableModel(
@@ -117,6 +127,15 @@ public class MainFrame extends JFrame {
                 "Date", "Asset ID", "Performed By", "Details", "Status"
         );
         this.recentMaintenanceTable = new JTable(recentMaintenanceModel);
+        this.emergencyModel = createTableModel(
+                "Report ID", "Incident Type", "Date", "Location",
+                "Severity", "Description", "Immediate Actions", "Reported By", "Status"
+        );
+        this.emergencyTable = new JTable(emergencyModel);
+        this.unrepairableModel = createTableModel(
+                "Declaration ID", "Asset ID", "Equipment", "Date", "Reason", "Declared By"
+        );
+        this.unrepairableTable = new JTable(unrepairableModel);
 
         buildWindow();
         refreshTables();
@@ -274,6 +293,8 @@ public class MainFrame extends JFrame {
         tabs.addTab("Maintenance", buildMaintenancePanel());
         tabs.addTab("Fault Reports", buildFaultPanel());
         tabs.addTab("Borrowers", buildBorrowersPanel());
+        tabs.addTab("Emergency Reporting", buildEmergencyPanel());
+        tabs.addTab("Unrepairable Equipment", buildUnrepairablePanel());
 
         if (authenticatedStaff.getRole() == StaffRole.DIRECTOR) {
             tabs.addTab("Faculty Management", buildFacultyManagementPanel());
@@ -661,6 +682,255 @@ private JPanel createFacultyField(String labelText, JComponent field) {
      *
      * @return equipment panel
      */
+    private JPanel buildEmergencyPanel() {
+        JPanel panel = new JPanel(new BorderLayout(10, 10));
+        panel.setBorder(BorderFactory.createEmptyBorder(14, 16, 16, 16));
+
+        JLabel notice = new JLabel(
+                "For immediate danger, contact emergency responders. This form records incidents only."
+        );
+
+        JButton addButton = new JButton("Record Emergency");
+        styleButton(addButton, new Color(241, 90, 36), Color.WHITE);
+        addButton.addActionListener(event -> addEmergencyReport());
+
+        JButton statusButton = new JButton("Update Status");
+        styleButton(statusButton, new Color(2, 39, 47), Color.WHITE);
+        statusButton.addActionListener(event -> updateEmergencyStatus());
+
+        JButton refreshButton = new JButton("Refresh");
+        styleButton(refreshButton, new Color(138, 196, 199), new Color(2, 39, 47));
+        refreshButton.addActionListener(event -> refreshTables());
+
+        JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        toolbar.add(addButton);
+        toolbar.add(statusButton);
+        toolbar.add(refreshButton);
+
+        JPanel top = new JPanel(new BorderLayout());
+        top.add(notice, BorderLayout.NORTH);
+        top.add(toolbar, BorderLayout.SOUTH);
+
+        configureTable(emergencyTable);
+        panel.add(top, BorderLayout.NORTH);
+        panel.add(new JScrollPane(emergencyTable), BorderLayout.CENTER);
+        return panel;
+    }
+
+    private JPanel buildUnrepairablePanel() {
+        JPanel panel = new JPanel(new BorderLayout(10, 10));
+        panel.setBorder(BorderFactory.createEmptyBorder(14, 16, 16, 16));
+
+        JButton declareButton = new JButton("Declare Equipment Unrepairable");
+        styleButton(declareButton, new Color(241, 90, 36), Color.WHITE);
+        declareButton.addActionListener(event -> declareUnrepairableEquipment());
+
+        JButton refreshButton = new JButton("Refresh");
+        styleButton(refreshButton, new Color(138, 196, 199), new Color(2, 39, 47));
+        refreshButton.addActionListener(event -> refreshTables());
+
+        JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        toolbar.add(declareButton);
+        toolbar.add(refreshButton);
+
+        configureTable(unrepairableTable);
+        panel.add(toolbar, BorderLayout.NORTH);
+        panel.add(new JScrollPane(unrepairableTable), BorderLayout.CENTER);
+        return panel;
+    }
+
+    private void addEmergencyReport() {
+        JComboBox<String> incidentType = new JComboBox<>(new String[]{
+                "EXPLOSION", "FIRE", "CHEMICAL SPILL",
+                "RADIATION INCIDENT", "INJURY", "OTHER"
+        });
+
+        JComboBox<String> severity = new JComboBox<>(new String[]{
+                "LOW", "MODERATE", "HIGH", "CRITICAL"
+        });
+
+        JTextField dateField = new JTextField(LocalDate.now().toString(), 15);
+        JTextField locationField = new JTextField(20);
+        JTextArea descriptionArea = new JTextArea(4, 25);
+        JTextArea actionsArea = new JTextArea(3, 25);
+
+        descriptionArea.setLineWrap(true);
+        descriptionArea.setWrapStyleWord(true);
+        actionsArea.setLineWrap(true);
+        actionsArea.setWrapStyleWord(true);
+
+        JPanel form = new JPanel(new GridLayout(0, 2, 8, 8));
+        form.add(new JLabel("Incident Type"));
+        form.add(incidentType);
+        form.add(new JLabel("Date (YYYY-MM-DD)"));
+        form.add(dateField);
+        form.add(new JLabel("Location"));
+        form.add(locationField);
+        form.add(new JLabel("Severity"));
+        form.add(severity);
+        form.add(new JLabel("Incident Description"));
+        form.add(new JScrollPane(descriptionArea));
+        form.add(new JLabel("Immediate Actions Taken"));
+        form.add(new JScrollPane(actionsArea));
+
+        int result = JOptionPane.showConfirmDialog(
+                this, form, "Record Laboratory Emergency",
+                JOptionPane.OK_CANCEL_OPTION, JOptionPane.WARNING_MESSAGE
+        );
+
+        if (result != JOptionPane.OK_OPTION) {
+            return;
+        }
+
+        try {
+            LocalDate reportDate = LocalDate.parse(dateField.getText().trim());
+
+            safetyRecordManager.addEmergencyReport(
+                    incidentType.getSelectedItem().toString(),
+                    reportDate,
+                    locationField.getText().trim(),
+                    severity.getSelectedItem().toString(),
+                    descriptionArea.getText().trim(),
+                    actionsArea.getText().trim(),
+                    authenticatedStaff.getFullName()
+            );
+
+            refreshTables();
+            showInformation("Emergency report saved successfully.");
+        } catch (java.time.format.DateTimeParseException exception) {
+            showError("Enter a valid date in YYYY-MM-DD format.");
+        } catch (RuntimeException exception) {
+            showError(exception.getMessage());
+        }
+    }
+
+    private void updateEmergencyStatus() {
+        int selectedRow = emergencyTable.getSelectedRow();
+
+        if (selectedRow < 0) {
+            showError("Select an emergency report first.");
+            return;
+        }
+
+        int modelRow = emergencyTable.convertRowIndexToModel(selectedRow);
+        String reportId = emergencyModel.getValueAt(modelRow, 0).toString();
+
+        JComboBox<String> statusBox = new JComboBox<>(new String[]{
+                "REPORTED", "UNDER CONTROL", "RESOLVED"
+        });
+
+        Object currentStatus = emergencyModel.getValueAt(modelRow, 8);
+        statusBox.setSelectedItem(currentStatus.toString());
+
+        int result = JOptionPane.showConfirmDialog(
+                this, statusBox, "Update Emergency Status",
+                JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE
+        );
+
+        if (result != JOptionPane.OK_OPTION) {
+            return;
+        }
+
+        try {
+            safetyRecordManager.updateEmergencyStatus(
+                    reportId, statusBox.getSelectedItem().toString()
+            );
+            refreshTables();
+            showInformation("Emergency status updated successfully.");
+        } catch (RuntimeException exception) {
+            showError(exception.getMessage());
+        }
+    }
+
+    private void declareUnrepairableEquipment() {
+        List<Equipment> availableEquipment = manager.getEquipment().stream()
+                .filter(item -> item.getCondition() != EquipmentCondition.UNREPAIRABLE)
+                .toList();
+
+        if (availableEquipment.isEmpty()) {
+            showInformation("There is no equipment available for declaration.");
+            return;
+        }
+
+        JComboBox<String> equipmentBox = new JComboBox<>();
+        for (Equipment item : availableEquipment) {
+            equipmentBox.addItem(item.getAssetId() + " - " + item.getName());
+        }
+
+        JTextField dateField = new JTextField(LocalDate.now().toString(), 15);
+        JTextArea reasonArea = new JTextArea(4, 25);
+        reasonArea.setLineWrap(true);
+        reasonArea.setWrapStyleWord(true);
+
+        JPanel form = new JPanel(new GridLayout(0, 2, 8, 8));
+        form.add(new JLabel("Equipment"));
+        form.add(equipmentBox);
+        form.add(new JLabel("Declaration Date (YYYY-MM-DD)"));
+        form.add(dateField);
+        form.add(new JLabel("Reason"));
+        form.add(new JScrollPane(reasonArea));
+
+        int result = JOptionPane.showConfirmDialog(
+                this, form, "Declare Unrepairable Equipment",
+                JOptionPane.OK_CANCEL_OPTION, JOptionPane.WARNING_MESSAGE
+        );
+
+        if (result != JOptionPane.OK_OPTION) {
+            return;
+        }
+
+        Equipment selectedEquipment =
+                availableEquipment.get(equipmentBox.getSelectedIndex());
+
+        EquipmentCondition previousCondition = selectedEquipment.getCondition();
+
+        try {
+            LocalDate declarationDate = LocalDate.parse(dateField.getText().trim());
+            String reason = reasonArea.getText().trim();
+
+            if (reason.isBlank()) {
+                showError("Enter the reason for declaring this equipment unrepairable.");
+                return;
+            }
+
+            int confirmation = JOptionPane.showConfirmDialog(
+                    this,
+                    "This will mark " + selectedEquipment.getName()
+                            + " as UNREPAIRABLE in the inventory. Continue?",
+                    "Confirm Declaration",
+                    JOptionPane.YES_NO_OPTION,
+                    JOptionPane.WARNING_MESSAGE
+            );
+
+            if (confirmation != JOptionPane.YES_OPTION) {
+                return;
+            }
+
+            selectedEquipment.setCondition(EquipmentCondition.UNREPAIRABLE);
+            manager.updateEquipment(selectedEquipment);
+
+            try {
+                safetyRecordManager.addDeclaration(
+                        selectedEquipment.getAssetId(),
+                        selectedEquipment.getName(),
+                        declarationDate,
+                        reason,
+                        authenticatedStaff.getFullName()
+                );
+            } catch (RuntimeException exception) {
+                selectedEquipment.setCondition(previousCondition);
+                manager.updateEquipment(selectedEquipment);
+                throw exception;
+            }
+
+            refreshTables();
+            showInformation("Equipment declared unrepairable successfully.");
+        } catch (java.time.format.DateTimeParseException exception) {
+            showError("Enter a valid date in YYYY-MM-DD format.");
+        } catch (RuntimeException exception) {
+            showError(exception.getMessage());
+        }
+    }
     private JPanel buildEquipmentPanel() {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
         panel.setBorder(BorderFactory.createEmptyBorder(14, 16, 16, 16));
@@ -1691,6 +1961,8 @@ private JPanel createFacultyField(String labelText, JComponent field) {
         equipmentModel.setRowCount(0);
         maintenanceModel.setRowCount(0);
         faultModel.setRowCount(0);
+        emergencyModel.setRowCount(0);
+        unrepairableModel.setRowCount(0);
 
         populateEquipmentRows(manager.getEquipment());
 
@@ -1708,6 +1980,21 @@ private JPanel createFacultyField(String labelText, JComponent field) {
             });
         }
 
+        for (EmergencyReport report : safetyRecordManager.getEmergencyReports()) {
+            emergencyModel.addRow(new Object[]{
+                    report.getReportId(), report.getIncidentType(), report.getReportDate(),
+                    report.getLocation(), report.getSeverity(), report.getDescription(),
+                    report.getImmediateActions(), report.getReportedBy(), report.getStatus()
+            });
+        }
+
+        for (UnrepairableDeclaration declaration : safetyRecordManager.getDeclarations()) {
+            unrepairableModel.addRow(new Object[]{
+                    declaration.getDeclarationId(), declaration.getAssetId(),
+                    declaration.getEquipmentName(), declaration.getDeclarationDate(),
+                    declaration.getReason(), declaration.getDeclaredBy()
+            });
+        }
         refreshBorrowerTable(borrowerManager.getAllBorrowers());
         refreshBorrowingTable();
         refreshDashboard();

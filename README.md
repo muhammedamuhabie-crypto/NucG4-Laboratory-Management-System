@@ -2,103 +2,154 @@
 
 A Java Swing-based Laboratory Management System developed by students of the Nuclear Engineering Department at Shaggar Institute of Technology (SIT).
 
-## Project Overview
+**GitHub Repository:** https://github.com/muhammedamuhabie-crypto/NucG4-Laboratory-Management-System
+
+## 1. Project Overview
 
 NucG4 is a desktop application designed to support the management of nuclear engineering laboratory equipment and related laboratory activities.
 
-The system provides tools for organizing equipment records, managing borrowers, tracking equipment borrowing and returns, recording maintenance activities, and managing laboratory staff.
+The system provides tools for managing equipment inventory, borrowers, borrowing transactions, maintenance activities, fault reports, staff accounts, and laboratory safety records.
 
-## Main Features
+## 2. Main Features
 
 - Equipment inventory management
 - Borrower registration and management
-- Equipment borrowing and return records
+- Equipment borrowing and return tracking
 - Equipment maintenance records
 - Equipment fault reporting
-- Staff management
+- Emergency incident reporting
+- Unrepairable equipment declaration
+- Staff account management
 - Role-based access for Directors and Faculty
 - Password recovery through email verification
-- Local storage of application records
+- Persistent local data storage
 
-## Technology and Dependencies
+## 3. Technologies Used
 
-- Java 17 – Programming language
-- Java Swing – Desktop graphical user interface
-- Jakarta Mail 2.0.1 – Email delivery for password recovery
-- Apache Maven – Dependency management and build automation
+- Java 17
+- Java Swing
+- Apache Maven
+- Jakarta Mail 2.0.1
 - Object-Oriented Programming
-- Git and GitHub – Version control and collaboration
+- Git and GitHub
 
-## Project Structure
+## 4. System Requirements
 
-    NucG4-Laboratory-Management-System/
-    ├── src/
-    │   └── main/
-    │       ├── java/
-    │       │   └── com/sit/labinventory/
-    │       │       ├── App.java
-    │       │       ├── model/
-    │       │       ├── service/
-    │       │       └── ui/
-    │       └── resources/
-    │           └── images/
-    ├── docs/
-    ├── data/
-    ├── pom.xml
-    ├── .gitignore
-    └── README.md
-
-## Requirements
-
-- JDK 17 or later (required to run the application)
+- JDK 17 or later
 - Apache Maven 3.9 or later
 - Windows, Linux, or macOS
 - Internet connection for email-based password recovery
 
-## Build and Run
+## 5. Project Structure
 
-Open a terminal in the project directory.
+```text
+NucG4-Laboratory-Management-System/
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── com/sit/labinventory/
+│       │       ├── App.java
+│       │       ├── model/
+│       │       ├── service/
+│       │       └── ui/
+│       └── resources/
+├── docs/
+├── data/
+├── pom.xml
+├── .gitignore
+└── README.md
+```
 
-Build the project:
+## 6. Installation and Launch
 
-    mvn clean package
+Clone the repository:
 
-Run the standalone executable JAR:
+```bash
+git clone https://github.com/muhammedamuhabie-crypto/NucG4-Laboratory-Management-System.git
+```
 
-    java -jar target/nuclear-lab-inventory-1.0.0.jar
+Open the project directory:
 
-Alternatively, run directly through Maven during development:
+```bash
+cd NucG4-Laboratory-Management-System
+```
 
-    mvn exec:java
+Build the application:
 
-The executable JAR includes the required application dependencies. Maven automatically downloads the dependencies specified in pom.xml when building the project.
+```bash
+mvn clean package
+```
 
-## Data Storage
+Launch the application:
 
-The application stores its local records in the data directory. Runtime data files are excluded from Git to avoid publishing local application records.
+```bash
+mvn exec:java
+```
 
-## Demo Accounts
+## 7. Account Registration and Login
 
-Separate Director and Faculty demonstration credentials are provided in the DEMO_CREDENTIALS.txt file for academic evaluation.
+### First-Time Director Registration
 
-These accounts are intended for demonstration purposes only.
+1. Launch the application.
+2. When no staff account exists, the initial Director setup screen is available.
+3. Enter the required Director information.
+4. Create and confirm a password.
+5. Submit the registration form.
+6. Sign in using the newly created Director account.
 
-## Development Team
+### Faculty Account Registration
 
-| Team Member | Student ID | Responsibility |
-|---|---|---|
-| Lamessa T. Halake | SIT-ST-2029-00230 | Team Leader; Equipment and Borrowing Management |
-| Muhammed A. Muhabie | SIT-ST-2029-00133 | Application Integration, Inventory and Borrower Management |
-| Abdisa D. Jarso | SIT-ST-2029-00075 | Maintenance Management |
-| Abdulmenan M. Abadilbi | SIT-ST-2029-00081 | Staff Management |
-| Yonas A. Aseme | SIT-ST-2029-00062 | Borrowing Records and Transaction Support |
+1. Sign in using the Director account.
+2. Open the Faculty Management section.
+3. Enter the Faculty member's full name, date of birth, email address, username, and password.
+4. Confirm the password.
+5. Select Register Faculty.
+6. The Faculty member can now sign in using the registered account.
 
-## Collaboration
+Faculty Management is available only to Directors.
 
-Team members should work on their assigned tasks using their own GitHub accounts and branches. Changes should be reviewed and merged into main through pull requests.
+### Login and Password Recovery
 
-Shared classes should be coordinated between the responsible team members before changes are made.
+Registered Directors and Faculty members can sign in using their usernames and passwords.
 
-## Project Purpose
+Password recovery is available through email verification.
 
-This project is an academic software development project for organizing laboratory equipment inventory and maintenance activities. It is a record-management application and does not itself measure radiation or certify equipment safety.
+## 8. Application Modules
+
+| Module | Description |
+|---|---|
+| Dashboard | Displays laboratory management information and summaries. |
+| Equipment | Manages equipment inventory and equipment conditions. |
+| Maintenance | Records equipment maintenance activities. |
+| Fault Reports | Records reported equipment faults. |
+| Borrowers | Manages borrower information. |
+| Borrowing | Handles equipment issuance and returns. |
+| Emergency Reporting | Records incidents, severity, immediate actions, and report status. |
+| Unrepairable Equipment | Records equipment declared unrepairable and the reasons for declaration. |
+| Faculty Management | Allows Directors to register Faculty accounts. |
+
+## 9. Data Storage
+
+The application stores its records locally in the `data` directory.
+
+Stored records include equipment, maintenance records, fault reports, staff accounts, borrowers, borrowing transactions, and safety records.
+
+Runtime data files are excluded from Git to protect local application records.
+
+Do not delete the `data` directory when updating the application if existing records must be preserved.
+
+## 10. Development Team
+
+| Team Member | Responsibility |
+|---|---|
+| Muhammed A. Muhabie | Main Project and Application Integration; Inventory and Borrower Management |
+| Lamessa T. Halake | Equipment and Borrowing Management |
+| Yonas A. Aseme | Borrowing Records and Transaction Support |
+| Abdisa | Maintenance Management |
+| Abdulmenan M. Abadilbi | Staff Management |
+
+## 11. Academic Project Purpose
+
+NucG4 is an academic software development project intended to organize nuclear engineering laboratory equipment, inventory, maintenance, borrowing, and safety-related records.
+
+The application is a record-management system. It does not independently measure radiation, monitor physical laboratory conditions, or certify equipment safety.

@@ -9,7 +9,7 @@
 
 ## 1. Muhammed A. Muhabie – Main Project and Integration
 
-**Responsibility:** Main application structure, authentication, user interface, inventory coordination, borrower management, and integration of the main application.
+**Responsibility:** Main application structure, authentication, user interface, inventory coordination, borrower management, safety-record integration, and integration of the main application.
 
 Assigned classes:
 
@@ -23,6 +23,10 @@ Assigned classes:
 - `Borrower.java`
 - `BorrowerManager.java`
 - `BorrowerRepository.java`
+- `EmergencyReport.java`
+- `UnrepairableDeclaration.java`
+- `SafetyRecordManager.java`
+- `SafetyRecordRepository.java`
 
 ## 2. Lamessa T. Halake – Equipment and Borrowing Management
 
@@ -81,9 +85,11 @@ Assigned classes:
 
 ## Shared Class Coordination
 
-`Equipment.java` and `EquipmentCondition.java` appear in both the Equipment and Maintenance assignments because both areas depend on them.
+`Equipment.java` and `EquipmentCondition.java` are shared between the Equipment and Maintenance assignments because both areas depend on them.
 
 Lamessa and Abdisa must coordinate changes to these shared classes to avoid conflicting versions.
+
+The `UNREPAIRABLE` condition is also used by the Unrepairable Equipment functionality integrated into the main application. Changes to `EquipmentCondition.java` must therefore remain compatible with inventory management, maintenance, and borrowing operations.
 
 ## Repository Purpose
 
